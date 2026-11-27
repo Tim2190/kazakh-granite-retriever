@@ -12,16 +12,16 @@ that gap in practice.
 
 > **📄 Full report — [REPORT_EN.md](REPORT_EN.md)** (method, all tables, significance).
 
-## Summary (honest, by significance)
+## Summary
 
-All comparisons run at seq 512, using the benchmark's own harness and metrics;
-significance is paired bootstrap (10k).
+All numbers are at seq 512, using the benchmark's own harness and metrics; significance
+is paired bootstrap (10k).
 
 - **Significantly improves the base Granite-R1** both in-domain (Wiki: 0.672 → **0.751**
   dense / **0.813** hybrid, p<0.001) and on an independent OOD set (speeches: 0.430 →
   **0.529**, every tier p<0.05).
 - **On par with the specialized kazakh-e5** — a statistical tie on ALL (0.751 vs 0.747,
-  p=0.42). No win here, and we will not claim one.
+  p=0.42).
 - **v2 is significantly stronger than v1 on morphology** (inflected 0.752 → 0.792,
   p=0.002) — the effect of hard negatives mined with a Kazakh stemmer. This **closes
   the one place kazakh-e5 still led** (morphology: was p=0.001 in its favor → now p=0.06,
@@ -36,10 +36,9 @@ significance is paired bootstrap (10k).
 | natural | 0.923 | 0.928 | 0.888 | +0.019, p=0.21 |
 | vocabulary-gap | 0.303 | 0.534 | 0.728 | +0.037, p=0.17 |
 
-Where the model sits (we have no paired test across third-party systems, so this is
-approximate): the hybrid **0.813** is on par with kazakh-e5 ⊕ BM25 (~0.808) and above
-e5-base (~0.785); strong general multilingual models (bge-m3 ~0.866, jina-v3 ~0.821)
-remain ahead — a target for further work.
+Position (third-party numbers are a reference, no paired test): the hybrid **0.813** is
+on par with kazakh-e5 ⊕ BM25 (~0.808) and above e5-base (~0.785); bge-m3 (~0.866) and
+jina-v3 (~0.821) are ahead.
 
 ## Benchmarks & sources
 

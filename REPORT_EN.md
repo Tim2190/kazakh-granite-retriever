@@ -14,12 +14,12 @@ the previous one is available as `revision="v1"`.
 
 ---
 
-## At a glance (honest)
+## At a glance
 
 - **Significantly improves the base Granite-R1** — Wiki 0.672 → **0.751** (dense) /
   **0.813** (hybrid), p<0.001; OOD (speeches) 0.430 → **0.529**, every tier p<0.05.
 - **On par with the specialized kazakh-e5** — a statistical tie on ALL (0.751 vs 0.747,
-  p=0.42). No win.
+  p=0.42).
 - **v2 is significantly stronger than v1 on morphology** (inflected 0.752 → 0.792,
   p=0.002) — the effect of stemmer-mined hard negatives. This **closes the one place
   kazakh-e5 still led** (morphology: was p=0.001 in its favor → now p=0.06, a tie).
@@ -27,11 +27,11 @@ the previous one is available as `revision="v1"`.
   semantic tiers.
 - Compact (278M), trained on a single Kaggle T4, fully reproducible.
 
-## Where the model stands (honestly)
+## Where the model stands
 
 Primary benchmark [Kaz-RAG-search-benchmark](https://github.com/Tim2190/Kaz-RAG-search-benchmark)
-(Wikipedia, 300 queries, 8,370 passages), nDCG@10 (ALL), @512. We have no paired test
-across third-party systems, so their numbers are a reference, not a strict ranking:
+(Wikipedia, 300 queries, 8,370 passages), nDCG@10 (ALL), @512. Third-party numbers are a
+reference (no paired test):
 
 | system | ALL |
 |---|---|
@@ -45,10 +45,8 @@ across third-party systems, so their numbers are a reference, not a strict ranki
 | kazakh-e5 (specialized) | 0.747 |
 | Granite-R1 278m (base, zero-shot) | 0.672 |
 
-The model sits in the top tier: the hybrid is on par with kazakh-e5 ⊕ BM25, and the
-dense model is level with kazakh-e5 (a paired tie). Strong general models (bge-m3,
-jina-v3) remain ahead — a target for further work. **We do NOT claim to beat kazakh-e5**
-— on ALL it is a tie.
+The hybrid is on par with kazakh-e5 ⊕ BM25; the dense model is level with kazakh-e5 (a
+paired tie on ALL, p=0.42). bge-m3 and jina-v3 are ahead.
 
 ## Benchmarks & sources
 
@@ -126,7 +124,7 @@ model's morphology advantage is closed.
 
 Only morphology improved **significantly** (inflected, p=0.002) — exactly what the
 stemmer negatives targeted. On ALL the gain is nominal but not significant (p=0.084).
-vocab-gap dipped slightly (p=0.055, borderline) — an honest trade-off: hardening
+vocab-gap dipped slightly (p=0.055, borderline) — a trade-off: hardening
 morphology cost a little on discriminating close entities.
 
 ## Results — independent validation (OOD: speeches, Akorda), @512
